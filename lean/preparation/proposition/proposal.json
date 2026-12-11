@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive dimension $d$, every positive finite number $N$ of candidate unitary channels on $\\mathbb C^d$, and every prior probability distribution $(p_i)_{i=1}^N$, an unknown label $i$ is drawn from the prior and the same channel is used in both slots.",
+      "id": "finite-ensemble",
+      "lean_fragment": "  ∀ (d n : ℕ), 0 < d → 0 < n →\n    let Slot : Type := Fin d × Fin d\n    let Joint : Type := Slot × Slot\n    letI : Fintype Slot := inferInstanceAs (Fintype (Fin d × Fin d))\n    letI : Fintype Joint := inferInstanceAs (Fintype (Slot × Slot))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The candidate channels are $X\\mapsto U_i X U_i^\\dagger$, with $U_i U_i^\\dagger=\\mathbf 1$. Thus $C_i=|U_i\\rangle\\langle U_i|$, where\n\n$$\n|U_i\\rangle=\\sum_{a=1}^d |a\\rangle\\otimes U_i|a\\rangle.\n$$",
+      "id": "unitary-choi",
+      "lean_fragment": "    let isUnitary (operator : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n      ∀ row column : Fin d,\n        (Finset.univ.sum fun input : Fin d => operator row input * star (operator column input)) =\n          identityEntry row column\n    let unitaryChoi (operator : Matrix (Fin d) (Fin d) ℂ) : Matrix Slot Slot ℂ :=\n      fun row column => operator row.2 row.1 * star (operator column.2 column.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The prior satisfies $p_i\\ge 0$ and $\\sum_{i=1}^N p_i=1$.",
+      "id": "prior",
+      "lean_fragment": "    ∀ (prior : Fin n → ℝ) (operators : Fin n → Matrix (Fin d) (Fin d) ℂ),\n      (∀ label, 0 ≤ prior label) → Finset.univ.sum prior = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each tester outcome $T_i$ is a positive semidefinite operator on the ordered systems $I_1,O_1,I_2,O_2$.",
+      "id": "positive-outcomes",
+      "lean_fragment": "    let positive {ι : Type} [Fintype ι] (operator : Matrix ι ι ℂ) : Prop :=\n      (∀ row column, operator row column = star (operator column row)) ∧\n        ∀ vector : ι → ℂ,\n          0 ≤ (Finset.univ.sum fun row => Finset.univ.sum fun column =>\n            star (vector row) * operator row column * vector column).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "These matrices are specified by $D_j\\succeq 0$ and $\\operatorname{Tr}_{O_j}D_j=\\mathbf 1_{I_j}$.",
+      "id": "channel-normalization-domain",
+      "lean_fragment": "    let isChannel (choi : Matrix Slot Slot ℂ) : Prop :=\n      positive choi ∧\n        ∀ row column : Fin d,\n          (Finset.univ.sum fun output : Fin d => choi (row, output) (column, output)) =\n            identityEntry row column",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $W=\\sum_{i=1}^N T_i$.\n\nA general tester satisfies\n\n$$\n\\operatorname{Tr}\\bigl[W(D_1\\otimes D_2)\\bigr]=1\n$$\n\nfor every independently chosen pair of Choi matrices $D_j$ of completely positive trace-preserving maps from $I_j$ to $O_j$. These matrices are specified by $D_j\\succeq 0$ and $\\operatorname{Tr}_{O_j}D_j=\\mathbf 1_{I_j}$.",
+      "id": "general-tester",
+      "lean_fragment": "    let total (tester : Fin n → Matrix Joint Joint ℂ) : Matrix Joint Joint ℂ :=\n      fun row column => Finset.univ.sum fun label => tester label row column\n    let general (tester : Fin n → Matrix Joint Joint ℂ) : Prop :=\n      (∀ label, positive (tester label)) ∧\n        ∀ first second : Matrix Slot Slot ℂ,\n          isChannel first → isChannel second → traceProduct (total tester) (tensor first second) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A sequential tester has operators $A$ on $I_1,O_1,I_2$ and $B$ on $I_1$ with\n\n$$\nW=A\\otimes\\mathbf 1_{O_2},\\qquad\n\\operatorname{Tr}_{I_2}A=B\\otimes\\mathbf 1_{O_1},\\qquad\n\\operatorname{Tr}B=1.\n$$",
+      "id": "sequential-tester",
+      "lean_fragment": "    let sequential (tester : Fin n → Matrix Joint Joint ℂ) : Prop :=\n      (∀ label, positive (tester label)) ∧\n        ∃ (reduced : Matrix (Slot × Fin d) (Slot × Fin d) ℂ)\n          (state : Matrix (Fin d) (Fin d) ℂ),\n          (∀ row column : Joint,\n            total tester row column = reduced (row.1, row.2.1) (column.1, column.2.1) *\n              identityEntry row.2.2 column.2.2) ∧\n          (∀ row column : Slot,\n            (Finset.univ.sum fun input : Fin d => reduced (row, input) (column, input)) =\n              state row.1 column.1 * identityEntry row.2 column.2) ∧\n          (Finset.univ.sum fun input : Fin d => state input input) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The success probability of a tester $T=(T_i)_{i=1}^N$ is\n\n$$\nP(T)=\\sum_{i=1}^N p_i\\,\\operatorname{Tr}\\bigl[T_i(C_i\\otimes C_i)\\bigr].\n$$",
+      "id": "success-score",
+      "lean_fragment": "    let score (prior : Fin n → ℝ) (operators : Fin n → Matrix (Fin d) (Fin d) ℂ)\n        (tester : Fin n → Matrix Joint Joint ℂ) : ℝ :=\n      Finset.univ.sum fun label =>\n        let choi := unitaryChoi (operators label)\n        prior label * (traceProduct (tester label) (tensor choi choi)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The authors conjecture that the maximum of $P(T)$ over general two-slot testers equals the maximum over sequential two-slot testers for every such ensemble. Equivalently, for each general tester there exists a sequential tester whose success probability on the same ensemble is at least as large.",
+      "id": "universal-dominance",
+      "lean_fragment": "      ∀ generalTester : Fin n → Matrix Joint Joint ℂ,\n        general generalTester →\n        ∃ sequentialTester : Fin n → Matrix Joint Joint ℂ,\n          sequential sequentialTester ∧ score prior operators generalTester ≤ score prior operators sequentialTester",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9b7401867932604b92971c4c22a5b33f38f20f67",
+  "reading": {
+    "en": {
+      "contribution": "The formal target spells out the unnormalized Choi representation, valid testers, probability weights and the comparison between general process matrices and ordered two-slot combs. It asks for a rigorous proof of the full conjecture or a counterexample.",
+      "credit": "Jessica Bavaresco, Mio Murao and Marco Túlio Quintino formulated the conjecture in the conclusion of their paper, version three of the arXiv preprint published in the Journal of Mathematical Physics in 2022. Their Theorem Four establishes the special case of switch-like strategies.",
+      "motivation": "The conjecture asks whether access to only two copies of any unknown unitary channel rules out a discrimination advantage from general strategies over sequential strategies, even for arbitrary ensembles and prior probabilities.",
+      "statement": "For every positive dimension $d$, every positive finite number $N$ of candidate unitary channels on $\\mathbb C^d$, and every prior probability distribution $(p_i)_{i=1}^N$, an unknown label $i$ is drawn from the prior and the same channel is used in both slots. Write $C_i$ for its unnormalized Choi matrix. The success probability of a tester $T=(T_i)_{i=1}^N$ is\n\n$$\nP(T)=\\sum_{i=1}^N p_i\\,\\operatorname{Tr}\\bigl[T_i(C_i\\otimes C_i)\\bigr].\n$$\n\nThe authors conjecture that the maximum of $P(T)$ over general two-slot testers equals the maximum over sequential two-slot testers for every such ensemble. Equivalently, for each general tester there exists a sequential tester whose success probability on the same ensemble is at least as large.",
+      "title": "Bavaresco, Murao and Quintino’s conjecture on two-use unitary channel discrimination"
+    },
+    "zh": {
+      "contribution": "形式化目标明确规定未归一化的 Choi 表示、测试器的正性与归一化条件以及先验加权的判别成功率，寻求完整猜想的证明或反例。",
+      "credit": "Jessica Bavaresco、Mio Murao 与 Marco Túlio Quintino 在论文结论中提出此猜想。所引版本是二〇二二年发表的论文所对应的预印本第三版。原作者的定理四证明了开关型策略可以由序贯策略模拟的特例。",
+      "motivation": "这个猜想研究未知幺正信道仅允许调用两次时，一般策略能否比序贯策略取得更高的最小错误判别成功率，允许任意有限候选系综和任意先验概率。",
+      "statement": "任取正整数维数 $d$、$\\mathbb C^d$ 上的任意正有限数目 $N$ 个候选幺正信道，以及任意先验概率分布 $(p_i)_{i=1}^N$。按先验抽取未知标签 $i$，两个槽位都使用该标签对应的同一个信道。记其未归一化的 Choi 矩阵为 $C_i$。测试器 $T=(T_i)_{i=1}^N$ 的判别成功率为\n\n$$\nP(T)=\\sum_{i=1}^N p_i\\,\\operatorname{Tr}\\bigl[T_i(C_i\\otimes C_i)\\bigr].\n$$\n\n作者猜测，对每一组这样的系综，一般两槽测试器与序贯两槽测试器各自能达到的最大成功率相等。等价地，对每个一般测试器，都存在一个序贯测试器，在同一系综上取得至少同样高的成功率。",
+      "title": "Bavaresco、Murao 与 Quintino 的两次使用幺正信道判别猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-052839-61AC-TwoUseUnitaryChannelDiscriminationConjecture",
+  "review_scope": {
+    "boundary_cases": "Dimensions and label counts of one, zero prior entries, and repeated unitary channel labels remain within the target. A repeated-channel group can be assigned its maximum-prior label without reducing optimal success.",
+    "correspondence": {
+      "conclusion": "For each feasible general tester there is a sequential tester for the same ensemble whose score is at least as high. The class inclusion and attained optima make this equivalent to the conjectured equality.",
+      "correspondence": "The nine anchored clauses account for the domain, Choi representation, prior, positivity, individual channel conditions, general normalization, sequential comb, objective, and comparison. Each exact string was checked against the frozen files and the original article.",
+      "definitions": "Section Two, Section Three, and Equation Seventeen specify the known ensemble, unnormalized Choi operators, testers, ordered combs, and success probability. The target writes these as finite complex matrix entries and finite sums.",
+      "hypotheses": "The two-slot systems have the same positive finite dimension, candidate channels are unitary, prior weights are nonnegative and sum to one, and tester outcomes are positive semidefinite. General normalization tests arbitrary independent channels.",
+      "reviewer": "site-review-MZFB2JB2avieEwSWgKu-5RjC2JUs5x8UwLH9mDvnOXk",
+      "scope": "This covers every positive finite dimension and candidate count at exactly two uses. The original conjecture is independent of the two-candidate arbitrary-use conjecture and the classical sequential versus parallel question. Theorem Four is partial background.",
+      "source_statement": "Section Seven, Conclusion, page nine, right column, paragraph beginning No advantage of general strategies, explicitly conjectures equality of optimal general and sequential minimum-error discrimination success probabilities for two copies of arbitrary unitary channels."
+    },
+    "dependencies": "The frozen Lean file imports Mathlib and contains a single top-level proposition with local finite matrix definitions. The source audit is mathematical and static. Elaboration and proof validation are reserved for the server and topic CI.",
+    "domains": "Positive natural dimensions and candidate counts index complex square matrices and real probability weights. Ordered input and output pairs model the two slots. The tensor-factor permutation from the article is canonical.",
+    "nonvacuity": "For any permitted dimension and label count the identity unitaries and a point mass prior are admissible. The normalized total equal to joint identity divided by dimension squared, entirely assigned to one outcome, is a feasible tester for both classes.",
+    "preparer": "site-publication-9b7401867932604b92971c4c22a5b33f38f20f67",
+    "reviewer": "site-review-MZFB2JB2avieEwSWgKu-5RjC2JUs5x8UwLH9mDvnOXk",
+    "source_sha256": "df33de18c2f68656c29e24bec58d28b479cf1d8aed7f24a61b1b152c7841c233",
+    "target_digest": "f388ff61b50c058d11df79f9fcdc8bf6e8d67cfa9282e5361103142f45132be7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jessica Bavaresco",
+      "Mio Murao",
+      "Marco Túlio Quintino"
+    ],
+    "locator": "Section Seven, Conclusion, page nine, right column, paragraph beginning “No advantage of general strategies”. The tester definitions and success probability are in Section Three.",
+    "path": "README.md",
+    "prior_credit": "Bavaresco, Murao and Quintino posed this conjecture. They also established that switch-like strategies can be simulated by sequential strategies on repeated unitary channels, in Theorem Four of the same work.",
+    "revision": "9b7401867932604b92971c4c22a5b33f38f20f67",
+    "sha256": "df33de18c2f68656c29e24bec58d28b479cf1d8aed7f24a61b1b152c7841c233"
+  },
+  "source_digest": "df33de18c2f68656c29e24bec58d28b479cf1d8aed7f24a61b1b152c7841c233",
+  "sources": {
+    "README.md": {
+      "sha256": "df33de18c2f68656c29e24bec58d28b479cf1d8aed7f24a61b1b152c7841c233"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d n : ℕ), 0 < d → 0 < n →\n    let Slot : Type := Fin d × Fin d\n    let Joint : Type := Slot × Slot\n    letI : Fintype Slot := inferInstanceAs (Fintype (Fin d × Fin d))\n    letI : Fintype Joint := inferInstanceAs (Fintype (Slot × Slot))\n    let identityEntry (row column : Fin d) : ℂ := if row = column then 1 else 0\n    let positive {ι : Type} [Fintype ι] (operator : Matrix ι ι ℂ) : Prop :=\n      (∀ row column, operator row column = star (operator column row)) ∧\n        ∀ vector : ι → ℂ,\n          0 ≤ (Finset.univ.sum fun row => Finset.univ.sum fun column =>\n            star (vector row) * operator row column * vector column).re\n    let isChannel (choi : Matrix Slot Slot ℂ) : Prop :=\n      positive choi ∧\n        ∀ row column : Fin d,\n          (Finset.univ.sum fun output : Fin d => choi (row, output) (column, output)) =\n            identityEntry row column\n    let isUnitary (operator : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n      ∀ row column : Fin d,\n        (Finset.univ.sum fun input : Fin d => operator row input * star (operator column input)) =\n          identityEntry row column\n    let unitaryChoi (operator : Matrix (Fin d) (Fin d) ℂ) : Matrix Slot Slot ℂ :=\n      fun row column => operator row.2 row.1 * star (operator column.2 column.1)\n    let tensor (first second : Matrix Slot Slot ℂ) : Matrix Joint Joint ℂ :=\n      fun row column => first row.1 column.1 * second row.2 column.2\n    let traceProduct (left right : Matrix Joint Joint ℂ) : ℂ :=\n      Finset.univ.sum fun row => Finset.univ.sum fun column => left row column * right column row\n    let total (tester : Fin n → Matrix Joint Joint ℂ) : Matrix Joint Joint ℂ :=\n      fun row column => Finset.univ.sum fun label => tester label row column\n    let general (tester : Fin n → Matrix Joint Joint ℂ) : Prop :=\n      (∀ label, positive (tester label)) ∧\n        ∀ first second : Matrix Slot Slot ℂ,\n          isChannel first → isChannel second → traceProduct (total tester) (tensor first second) = 1\n    let sequential (tester : Fin n → Matrix Joint Joint ℂ) : Prop :=\n      (∀ label, positive (tester label)) ∧\n        ∃ (reduced : Matrix (Slot × Fin d) (Slot × Fin d) ℂ)\n          (state : Matrix (Fin d) (Fin d) ℂ),\n          (∀ row column : Joint,\n            total tester row column = reduced (row.1, row.2.1) (column.1, column.2.1) *\n              identityEntry row.2.2 column.2.2) ∧\n          (∀ row column : Slot,\n            (Finset.univ.sum fun input : Fin d => reduced (row, input) (column, input)) =\n              state row.1 column.1 * identityEntry row.2 column.2) ∧\n          (Finset.univ.sum fun input : Fin d => state input input) = 1\n    let score (prior : Fin n → ℝ) (operators : Fin n → Matrix (Fin d) (Fin d) ℂ)\n        (tester : Fin n → Matrix Joint Joint ℂ) : ℝ :=\n      Finset.univ.sum fun label =>\n        let choi := unitaryChoi (operators label)\n        prior label * (traceProduct (tester label) (tensor choi choi)).re\n    ∀ (prior : Fin n → ℝ) (operators : Fin n → Matrix (Fin d) (Fin d) ℂ),\n      (∀ label, 0 ≤ prior label) → Finset.univ.sum prior = 1 →\n      (∀ label, isUnitary (operators label)) →\n      ∀ generalTester : Fin n → Matrix Joint Joint ℂ,\n        general generalTester →\n        ∃ sequentialTester : Fin n → Matrix Joint Joint ℂ,\n          sequential sequentialTester ∧ score prior operators generalTester ≤ score prior operators sequentialTester\n",
+    "state": "preparing",
+    "target_digest": "f388ff61b50c058d11df79f9fcdc8bf6e8d67cfa9282e5361103142f45132be7"
+  },
+  "target_id": "proposition"
+}

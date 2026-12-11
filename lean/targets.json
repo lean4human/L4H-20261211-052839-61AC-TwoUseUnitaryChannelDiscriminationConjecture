@@ -24,6 +24,30 @@
           "value": "该猜想询问在仅可使用未知幺正信道两次时，一般测试器能否提高正确识别该信道的最优概率。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimensions and label counts of one, zero prior entries, and repeated unitary channel labels remain within the target. A repeated-channel group can be assigned its maximum-prior label without reducing optimal success.",
+        "correspondence": {
+          "conclusion": "For each feasible general tester there is a sequential tester for the same ensemble whose score is at least as high. The class inclusion and attained optima make this equivalent to the conjectured equality.",
+          "correspondence": "The nine anchored clauses account for the domain, Choi representation, prior, positivity, individual channel conditions, general normalization, sequential comb, objective, and comparison. Each exact string was checked against the frozen files and the original article.",
+          "definitions": "Section Two, Section Three, and Equation Seventeen specify the known ensemble, unnormalized Choi operators, testers, ordered combs, and success probability. The target writes these as finite complex matrix entries and finite sums.",
+          "hypotheses": "The two-slot systems have the same positive finite dimension, candidate channels are unitary, prior weights are nonnegative and sum to one, and tester outcomes are positive semidefinite. General normalization tests arbitrary independent channels.",
+          "reviewer": "site-review-MZFB2JB2avieEwSWgKu-5RjC2JUs5x8UwLH9mDvnOXk",
+          "scope": "This covers every positive finite dimension and candidate count at exactly two uses. The original conjecture is independent of the two-candidate arbitrary-use conjecture and the classical sequential versus parallel question. Theorem Four is partial background.",
+          "source_statement": "Section Seven, Conclusion, page nine, right column, paragraph beginning No advantage of general strategies, explicitly conjectures equality of optimal general and sequential minimum-error discrimination success probabilities for two copies of arbitrary unitary channels."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib and contains a single top-level proposition with local finite matrix definitions. The source audit is mathematical and static. Elaboration and proof validation are reserved for the server and topic CI.",
+        "domains": "Positive natural dimensions and candidate counts index complex square matrices and real probability weights. Ordered input and output pairs model the two slots. The tensor-factor permutation from the article is canonical.",
+        "evidence": {
+          "audit_sha256": "2ceb6c0c33644a5de3c5672ccd57d32ffef2cbaaad99e09bda3b239f95b99cf7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "19b3bc581bb245c2c5d7f224b97fc82594f0667e523e5e51e2cf30621a407de1"
+        },
+        "nonvacuity": "For any permitted dimension and label count the identity unitaries and a point mass prior are admissible. The normalized total equal to joint identity divided by dimension squared, entirely assigned to one outcome, is a feasible tester for both classes.",
+        "preparer": "site-publication-9b7401867932604b92971c4c22a5b33f38f20f67",
+        "reviewer": "site-review-MZFB2JB2avieEwSWgKu-5RjC2JUs5x8UwLH9mDvnOXk",
+        "source_sha256": "df33de18c2f68656c29e24bec58d28b479cf1d8aed7f24a61b1b152c7841c233",
+        "target_digest": "f388ff61b50c058d11df79f9fcdc8bf6e8d67cfa9282e5361103142f45132be7"
+      },
       "source": {
         "authors": [
           "Jessica Bavaresco",
@@ -36,7 +60,7 @@
         "revision": "9b7401867932604b92971c4c22a5b33f38f20f67",
         "sha256": "df33de18c2f68656c29e24bec58d28b479cf1d8aed7f24a61b1b152c7841c233"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f388ff61b50c058d11df79f9fcdc8bf6e8d67cfa9282e5361103142f45132be7"
     }
   }
