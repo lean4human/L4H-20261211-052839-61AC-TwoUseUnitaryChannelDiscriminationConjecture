@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-052839-61AC-TwoUseUnitaryChannelDiscriminationConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive dimension $d$, every positive finite number $N$ of candidate unitary channels on $\\mathbb C^d$, and every prior probability distribution $(p_i)_{i=1}^N$, an unknown label $i$ is drawn from the prior and the same channel is used in both slots. Write $C_i$ for its unnormalized Choi matrix. The success probability of a tester $T=(T_i)_{i=1}^N$ is\n\n$$\nP(T)=\\sum_{i=1}^N p_i\\,\\operatorname{Tr}\\bigl[T_i(C_i\\otimes C_i)\\bigr].\n$$\n\nThe authors conjecture that the maximum of $P(T)$ over general two-slot testers equals the maximum over sequential two-slot testers for every such ensemble. Equivalently, for each general tester there exists a sequential tester whose success probability on the same ensemble is at least as large.",
+          "title": "Bavaresco, Murao and Quintino’s conjecture on two-use unitary channel discrimination",
+          "value": "The conjecture asks whether two uses of an unknown unitary channel suffice for general testers to improve the optimal probability of identifying the channel."
+        },
+        "zh": {
+          "statement": "任取正整数维数 $d$、$\\mathbb C^d$ 上的任意正有限数目 $N$ 个候选幺正信道，以及任意先验概率分布 $(p_i)_{i=1}^N$。按先验抽取未知标签 $i$，两个槽位都使用该标签对应的同一个信道。记其未归一化的 Choi 矩阵为 $C_i$。测试器 $T=(T_i)_{i=1}^N$ 的判别成功率为\n\n$$\nP(T)=\\sum_{i=1}^N p_i\\,\\operatorname{Tr}\\bigl[T_i(C_i\\otimes C_i)\\bigr].\n$$\n\n作者猜测，对每一组这样的系综，一般两槽测试器与序贯两槽测试器各自能达到的最大成功率相等。等价地，对每个一般测试器，都存在一个序贯测试器，在同一系综上取得至少同样高的成功率。",
+          "title": "Bavaresco、Murao 与 Quintino 的两次使用幺正信道判别猜想",
+          "value": "该猜想询问在仅可使用未知幺正信道两次时，一般测试器能否提高正确识别该信道的最优概率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jessica Bavaresco",
+          "Mio Murao",
+          "Marco Túlio Quintino"
+        ],
+        "locator": "Section Seven, Conclusion, page nine, right column, paragraph beginning “No advantage of general strategies”. The tester definitions and success probability are in Section Three.",
+        "path": "README.md",
+        "prior_credit": "Bavaresco, Murao and Quintino posed this conjecture. They also established that switch-like strategies can be simulated by sequential strategies on repeated unitary channels, in Theorem Four of the same work.",
+        "revision": "9b7401867932604b92971c4c22a5b33f38f20f67",
+        "sha256": "df33de18c2f68656c29e24bec58d28b479cf1d8aed7f24a61b1b152c7841c233"
+      },
+      "state": "preparing",
+      "target_digest": "f388ff61b50c058d11df79f9fcdc8bf6e8d67cfa9282e5361103142f45132be7"
+    }
+  }
 }
