@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one and one candidate label are included. There is no upper bound on finite dimensions or label counts.",
+      "clause": "finite-ensemble",
+      "conclusion": "The final universal ensemble statement uses the same dimensions and labels throughout both tester classes.",
+      "definitions": "The slot indices are ordered pairs of input and output basis indices. The joint index is a pair of these slots.",
+      "dependencies": "Finite types, complex matrices and their finite index instances are supplied by Mathlib.",
+      "hypotheses": "The two strict positivity hypotheses exclude empty Hilbert systems and empty ensembles, as required for probabilities.",
+      "nonvacuity": "For each allowed dimension the identity unitary exists, and for each positive label count there is a probability distribution.",
+      "quantifiers": "Every positive natural dimension and every positive natural label count are quantified universally.",
+      "scope_and_credit": "The arbitrary finite ensemble is the setting of Section Two and the specific two-use conjecture in Section Seven, page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one permits complex phases giving the same channel. Global phases cancel from the Choi operator.",
+      "clause": "unitary-choi",
+      "conclusion": "The resulting Choi operator is the unnormalized rank-one vectorized unitary outer product, exactly the channel representation used for scoring.",
+      "definitions": "The entries of the Choi matrix are the product of an output-input matrix entry and the conjugate of the corresponding column entry.",
+      "dependencies": "The finite complex sums and entrywise conjugation express the Choi convention without an external quantum library.",
+      "hypotheses": "The row orthonormality equations express unitary times its adjoint equal to the identity. Square finite matrices make this equivalent to unitarity.",
+      "nonvacuity": "Choosing each operator to be an identity matrix meets the unitary equations in every positive dimension.",
+      "quantifiers": "The final hypotheses require the unitary condition for every operator in the indexed family.",
+      "scope_and_credit": "Equations Two and Seventeen, pages three and five, and the unitary condition in Section Four fix the convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Point mass priors, zero weights and the uniform distribution are included. A single label has weight one.",
+      "clause": "prior",
+      "conclusion": "The universal comparison is required for the same prior on both sides of the success-score inequality.",
+      "definitions": "The finite sum of all prior entries represents total probability mass, with the index convention shifted to Fin.",
+      "dependencies": "Mathlib real numbers and Finset sums provide the ordered real probability data.",
+      "hypotheses": "Every weight is nonnegative and their sum is one, allowing arbitrary nonuniform and zero weights.",
+      "nonvacuity": "A point mass on any one of the positive number of labels is an admissible prior.",
+      "quantifiers": "Every real-valued prior on the finite candidate label type is quantified with the probability constraints.",
+      "scope_and_credit": "Section Two, page two, and Equation Sixteen state the ensemble probabilities with no uniformity restriction on this conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero outcome operators are allowed, including for zero-probability labels, and no positive definiteness is required.",
+      "clause": "positive-outcomes",
+      "conclusion": "Each individual outcome is positive semidefinite and hence its trace against a positive channel tensor is real and nonnegative.",
+      "definitions": "Hermitian symmetry plus nonnegative real part of every quadratic form is equivalent to positive semidefiniteness, since those forms are real for Hermitian matrices.",
+      "dependencies": "Complex conjugation and real parts of finite sums supply the ordinary matrix quadratic-form characterization.",
+      "hypotheses": "Both the general and sequential predicates require the same positivity predicate for every outcome label.",
+      "nonvacuity": "A positive identity multiple assigned to one label and zero elsewhere yields the required positivity for a normalized tester.",
+      "quantifiers": "The predicate tests Hermitian symmetry at every pair of indices and nonnegative quadratic forms for every complex vector.",
+      "scope_and_credit": "This is the shared positivity condition of Equations Nine and Fourteen, expressed in slot-major tensor ordering.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity channel and the completely depolarizing channel both satisfy the conditions for every positive dimension.",
+      "clause": "channel-normalization-domain",
+      "conclusion": "The normalization tests range over the entire CPTP domain in both slots, including channels that are not unitary.",
+      "definitions": "Summing over equal output indices in the row and column gives the input-index matrix of the partial trace.",
+      "dependencies": "Equation Three of the paper supplies the equivalence to channels under the unnormalized Choi isomorphism.",
+      "hypotheses": "Choi positivity and the output partial trace equal to the input identity are exactly the completely positive trace-preserving conditions.",
+      "nonvacuity": "The Choi matrix of the completely depolarizing channel is the slot identity divided by the dimension, giving an explicit admissible matrix.",
+      "quantifiers": "Each of the two independently quantified matrix arguments satisfies the same channel predicate.",
+      "scope_and_credit": "The CPTP quantification in Equation Fifteen covers arbitrary independent slot channels and is essential for general process validity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The independent quantification includes equal arguments as a special case, as well as every allowed dimension and number of test outcomes.",
+      "clause": "general-tester",
+      "conclusion": "The total trace against the two independently chosen channel matrices is exactly one, giving a normalized joint probability distribution.",
+      "definitions": "The total sums over all labels, the tensor takes the entrywise Kronecker product in slot order, and the trace product contracts left row-column with right column-row.",
+      "dependencies": "Tensor, traceProduct, positive and isChannel are preceding definitions of the same frozen proposition.",
+      "hypotheses": "Each argument is assumed to be a channel exactly through the CPTP predicate, with no condition identifying the two arguments.",
+      "nonvacuity": "The joint identity divided by the dimension squared, assigned to a single label, normalizes because both channel Choi traces equal the dimension.",
+      "quantifiers": "For every individual tester outcome there is positivity, and normalization is required for every pair of independent valid Choi matrices.",
+      "scope_and_credit": "Equations Fourteen and Fifteen define this class. Appendix A confirms the equivalent linear process-matrix characterization for two slots.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The partial trace equations remain valid at dimension one. The order is the first slot followed by the second, as in the source sequential convention.",
+      "clause": "sequential-tester",
+      "conclusion": "The three equations express a deterministic two-slot ordered comb. Tracing against two channel Choi matrices successively gives the trace-one first-input state and therefore general normalization.",
+      "definitions": "The reduced witness acts on first input, first output and second input. The state witness acts on the first input, with identity output factors and sums over the second input.",
+      "dependencies": "The identity tensor and partial trace equations specialize the trace-and-replace constraints in Equations Ten through Thirteen. The trace-one equation supplies the correct total trace.",
+      "hypotheses": "The total is positive by outcome positivity. Positive dimension and its tensor factorization imply positivity of the reduced witness, and its partial trace implies positivity of the state witness.",
+      "nonvacuity": "Take the first-input state to be identity divided by the dimension, the reduced operator to be identity on the triple divided by dimension squared, and assign the joint total to one outcome.",
+      "quantifiers": "For every sequential tester outcome there is positivity, with existential intermediate and first-input operators for the entire tester.",
+      "scope_and_credit": "Section Three B defines ordered strategies. Positivity of the two auxiliary witnesses is implied, so the manuscript and Lean preserve all the two-slot comb constraints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero prior entries contribute zero, and identical channel matrices for different labels still define a valid label-discrimination task.",
+      "clause": "success-score",
+      "conclusion": "The weighted sum is the success probability in Equation Sixteen before optimizing over a tester class, with the number of copies fixed at two.",
+      "definitions": "The traceProduct definition is the matrix trace of the product. The tensor of a Choi matrix with itself models two queries to the known-in-ensemble unknown channel.",
+      "dependencies": "The score uses the preceding tensor, traceProduct and unitaryChoi definitions with ordinary finite real summation.",
+      "hypotheses": "The hypotheses on the ensemble and the applicable tester ensure each trace is real. Taking its real part therefore preserves exactly the probability.",
+      "nonvacuity": "A tester assigning the whole normalized total to one label attains that label prior, making the objective meaningful even for degenerate ensembles.",
+      "quantifiers": "The score sums over all candidate labels. Each term has the given prior weight and uses two Choi copies from that same label.",
+      "scope_and_credit": "Equation Sixteen, page four, explicitly uses repeated copies of the same Choi operator for each label.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimensions and label counts of one remain included. If candidate channels are read as distinct, an ensemble with duplicate channels reduces to the distinct ensemble by merging each identical-channel group of outcomes and using the largest prior in each group. Conversely assign the group outcome to its largest-prior label. The new weights are normalized by their common positive sum, which rescales both optimal values equally.",
+      "clause": "universal-dominance",
+      "conclusion": "Sequential testers are general testers. The feasible sets are nonempty and bounded since the positive total has trace equal to the dimension squared, as follows by testing the two completely depolarizing channels. The general set is closed by the positivity and normalization conditions. In the sequential set the intermediate operator is obtained from the total by tracing the final output and dividing by the dimension, and the state is obtained by tracing the second input and first output and dividing by the dimension again. Thus eliminating the witnesses leaves closed linear constraints. Both maxima are attained by continuity. Ordered-class inclusion and attained optima give equivalence of pointwise domination and equality of maximal success probabilities.",
+      "definitions": "The general and sequential predicates are the two feasible sets, and the score is the common linear objective from Equation Sixteen.",
+      "dependencies": "The proof obligation relies only on frozen finite-dimensional definitions. Theorem Four of the source supplies a partial result for switch-like processes and leaves the general conjecture open.",
+      "hypotheses": "The prior is any probability distribution and candidate channels are square finite-dimensional unitary channels. No group, equal-prior or switch-like restriction is imposed.",
+      "nonvacuity": "Both classes admit the normalized joint identity construction, so the universally quantified premise is realizable for every allowed dimension and label count.",
+      "quantifiers": "For every ensemble and every feasible general tester, there exists a sequential tester on that ensemble with at least the given score.",
+      "scope_and_credit": "The authors explicitly conjecture absence of general advantage at two uses in Section Seven, page nine. The next conjecture concerns two candidate channels with arbitrary uses, and the classical permutation question on page ten has a different comparison.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "19b3bc581bb245c2c5d7f224b97fc82594f0667e523e5e51e2cf30621a407de1",
+  "repository": "lean4human/L4H-20261211-052839-61AC-TwoUseUnitaryChannelDiscriminationConjecture",
+  "reviewer_operation": "site-review-MZFB2JB2avieEwSWgKu-5RjC2JUs5x8UwLH9mDvnOXk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original question is directly stated in the right-column paragraph of the conclusion on page nine, beginning No advantage of general strategies. The source defines minimum-error ensembles in Section Two, the unnormalized Choi and CPTP conditions in Equations Two and Three, sequential and general feasible tester constraints in Equations Nine through Fifteen, the repeated-channel objective in Equation Sixteen, and vectorized unitaries in Equation Seventeen. The frozen proposition retains arbitrary positive finite dimensions, arbitrary positive finite candidate counts, arbitrary priors and exactly two uses of each unknown label. The individual domination formulation follows from the inclusion of ordered combs among general processes and compactness of the finite-dimensional feasible sets. Positive outcomes imply positivity of the sequential witnesses by taking output compression and an input partial trace. The fixed theorem on classical permutation channels and the paper theorem on switch-like processes address other or narrower questions. The frozen question therefore corresponds to the original independently stated conjecture and credits the original authors.",
+  "source_digest": "df33de18c2f68656c29e24bec58d28b479cf1d8aed7f24a61b1b152c7841c233",
+  "target_id": "proposition"
+}
